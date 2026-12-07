@@ -12,13 +12,18 @@ services:
       # - ALLOWED_ORIGIN_RE=^https://one137\.dev|http://localhost:8080$ # DEV only
       - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - OLLAMA_URL=http://ct-ollama:11434
+      - OLLAMA_MODEL=qwen3.5:4b
     restart: unless-stopped # PROD only
     networks:
       - 50-mongodb_internal
+      - 50-ollama_default
       - default
 
 networks:
   50-mongodb_internal:
+    external: true
+  50-ollama_default:
     external: true
   default:
     driver: bridge
