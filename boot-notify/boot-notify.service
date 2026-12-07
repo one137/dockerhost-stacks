@@ -1,0 +1,13 @@
+[Unit]
+Description=Send a boot notice to Telegram through Mailrise
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+# Type=simple: the script waits for startup to finish, so it must not hold up multi-user.target.
+Type=simple
+EnvironmentFile=/etc/boot-notify.env
+ExecStart=/opt/dockerhost-stacks/boot-notify/boot-notify.sh
+
+[Install]
+WantedBy=multi-user.target
