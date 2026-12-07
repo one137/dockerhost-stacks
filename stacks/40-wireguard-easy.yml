@@ -59,6 +59,8 @@ services:
 networks:
   static:
     driver: bridge
+    driver_opts:
+      com.docker.network.host_ipv4: 192.168.137.9
     ipam:
       config:
         - subnet: 10.100.0.0/24

@@ -22,6 +22,6 @@ services:
       # PIHOLE_DNS_: 1.1.1.1;1.0.0.1
       # WEBTHEME: default-dark
       # VIRTUAL_HOST: pihole2.one137.dev
-    labels:
-      - diun.enable=true
+    # labels:
+    #   - diun.enable=true
     restart: unless-stopped
