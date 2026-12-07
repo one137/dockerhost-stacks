@@ -1,6 +1,6 @@
 # NPM configuration
 
-Exported from NPM on 2026-11-06 by `export_npm_config.sh`. Secrets are redacted; see the script header.
+Exported from NPM on 2026-12-07 by `export_npm_config.sh`. Secrets are redacted; see the script header.
 
 ## Proxy hosts
 
@@ -73,7 +73,8 @@ They can also rely on `data/nginx/custom/http_top.conf`, which NPM includes at t
 location / { 
   root /data/nginx/custom/one137-web;
   try_files $uri $uri.html $uri/ =404;
-
+  add_header Cache-Control "no-cache";
+  
   access_log /data/logs/proxy-host-1_access.log default_plus_cf;
 
   allow 192.168.137.0/24; # lan
