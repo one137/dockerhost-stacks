@@ -4,8 +4,8 @@ services:
     container_name: ct-ollama
     volumes:
       - /srv/docker/volumes/ollama:/root/.ollama
-    ports:
-      - '127.0.0.1:11434:11434'
+    # ports:
+    #   - '127.0.0.1:11434:11434'
     read_only: true
     deploy:
       resources:
