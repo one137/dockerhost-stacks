@@ -1,6 +1,6 @@
 services:
   mongodb:
-    image: mongo:latest
+    image: mongo:9
     container_name: ct-mongodb
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${ROOT_USERNAME}
@@ -17,6 +17,14 @@ services:
     memswap_limit: 512m
     command: mongod --wiredTigerCacheSizeGB 0.3 # 300MB, based on 512MB total
     restart: unless-stopped
+    # Diun reports new release lines: Watchtower only follows the pinned tag
+    labels:
+      - diun.enable=true
+      - diun.watch_mode=all
+      - diun.include_tags=^\d+\.\d+$$
+      - diun.sort_tags=semver
+      - diun.max_tags=3
+      - diun.notify_on=new
 
 networks:
   internal:

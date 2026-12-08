@@ -11,3 +11,11 @@ services:
     volumes:
       - /srv/docker/volumes/uptime-kuma:/app/data
       - /var/run/docker.sock:/var/run/docker.sock:ro   
+    # Diun reports new release lines: Watchtower only follows the pinned tag
+    labels:
+      - diun.enable=true
+      - diun.watch_mode=all
+      - diun.include_tags=^\d+$$
+      - diun.sort_tags=semver
+      - diun.max_tags=3
+      - diun.notify_on=new

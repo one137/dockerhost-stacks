@@ -12,7 +12,7 @@ services:
     restart: unless-stopped
 
   wireguard-easy:
-    image: ghcr.io/wg-easy/wg-easy
+    image: ghcr.io/wg-easy/wg-easy:14
     container_name: ct-wireguard-easy
     depends_on:
       - dnsmasq
@@ -48,6 +48,14 @@ services:
       # - WG_ENABLE_EXPIRES_TIME=true
       # - ENABLE_PROMETHEUS_METRICS=false
       # - PROMETHEUS_METRICS_PASSWORD=(see "How_to_generate_an_bcrypt_hash.md" for generate the hash)
+    # Diun reports new release lines: Watchtower only follows the pinned tag
+    labels:
+      - diun.enable=true
+      - diun.watch_mode=all
+      - diun.include_tags=^\d+$$
+      - diun.sort_tags=semver
+      - diun.max_tags=3
+      - diun.notify_on=new
     restart: unless-stopped
     cap_add:
       - NET_ADMIN

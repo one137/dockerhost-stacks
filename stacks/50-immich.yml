@@ -27,7 +27,15 @@ services:
     restart: always
     healthcheck:
       disable: false
-
+    # Diun reports new release lines: IMMICH_VERSION (v3) pins the major
+    labels:
+      - diun.enable=true
+      - diun.watch_mode=all
+      - diun.include_tags=^v\d+$$
+      - diun.sort_tags=semver
+      - diun.max_tags=3
+      - diun.notify_on=new
+      
   immich-machine-learning:
     container_name: immich_machine_learning
     # For hardware acceleration, add one of -[armnn, cuda, rocm, openvino, rknn] to the image tag.
