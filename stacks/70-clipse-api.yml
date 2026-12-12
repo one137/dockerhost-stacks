@@ -17,3 +17,9 @@ services:
     security_opt:
       - no-new-privileges=true
     restart: unless-stopped
+
+networks:
+  default:
+    # No route off the host: the API never connects out, and NPM, attached to this
+    # network, still reaches it. Keeps a compromised container off the LAN.
+    internal: true
