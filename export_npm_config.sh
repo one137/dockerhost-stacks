@@ -381,7 +381,7 @@ table() {
     echo
 
     if [[ -f "$OUTPUT_DIR/http_top.conf" ]]; then
-        echo "They can also rely on \`data/nginx/custom/http_top.conf\`, which NPM includes at the top of its \`http\` block (a log format, for one). That file is not API data: [\`http_top.conf\`](http_top.conf) is a copy taken by hand, with \`scp dockerhost:/srv/docker/volumes/npm/data/nginx/custom/{http_top,server_proxy}.conf .\`."
+        echo "They can also rely on \`data/nginx/custom/http_top.conf\`, which NPM includes at the top of its \`http\` block: the log format, and \`\$tunnel_cf_connecting_ip\`, which the API locations pass upstream as \`CF-Connecting-IP\`, so that the header only comes from cloudflared (\`172.21.0.2\`), never from another client naming any address it likes. That file is not API data: [\`http_top.conf\`](http_top.conf) is a copy taken by hand, with \`scp dockerhost:/srv/docker/volumes/npm/data/nginx/custom/{http_top,server_proxy}.conf .\`."
         echo
     fi
     if [[ -f "$OUTPUT_DIR/server_proxy.conf" ]]; then

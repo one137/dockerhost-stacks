@@ -1,6 +1,6 @@
 # NPM configuration
 
-Exported from NPM on 2026-12-07 by `export_npm_config.sh`. Secrets are redacted; see the script header.
+Exported from NPM on 2026-12-21 by `export_npm_config.sh`. Secrets are redacted; see the script header.
 
 ## Proxy hosts
 
@@ -57,13 +57,13 @@ Exported from NPM on 2026-12-07 by `export_npm_config.sh`. Secrets are redacted;
 
 | Name | Domains | Provider | Expires |
 | --- | --- | --- | --- |
-| one137.dev, *.one137.dev | *.one137.dev<br>one137.dev | letsencrypt | 2027-01-07 20:42:18 |
+| one137.dev, *.one137.dev | *.one137.dev<br>one137.dev | letsencrypt | 2027-03-08 18:56:50 |
 
 ## Advanced configuration
 
 These snippets are typed into NPM's UI and live only in its database.
 
-They can also rely on `data/nginx/custom/http_top.conf`, which NPM includes at the top of its `http` block (a log format, for one). That file is not API data: [`http_top.conf`](http_top.conf) is a copy taken by hand, with `scp dockerhost:/srv/docker/volumes/npm/data/nginx/custom/{http_top,server_proxy}.conf .`.
+They can also rely on `data/nginx/custom/http_top.conf`, which NPM includes at the top of its `http` block: the log format, and `$tunnel_cf_connecting_ip`, which the API locations pass upstream as `CF-Connecting-IP`, so that the header only comes from cloudflared (`172.21.0.2`), never from another client naming any address it likes. That file is not API data: [`http_top.conf`](http_top.conf) is a copy taken by hand, with `scp dockerhost:/srv/docker/volumes/npm/data/nginx/custom/{http_top,server_proxy}.conf .`.
 
 [`server_proxy.conf`](server_proxy.conf), copied the same way, is included in every proxy host's `server` block. Its `set_real_ip_from 127.0.0.1;` replaces the private ranges NPM's own `nginx.conf` trusts for `X-Real-IP`, so no container can pose as a LAN client to pass an access list. The commented-out `set_real_ip_from` lines in `http_top.conf` only copy those defaults.
 
