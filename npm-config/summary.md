@@ -100,11 +100,13 @@ Location `/comments-api` → `http://ct-comments-api:3000`
 
 ```nginx
 access_log /data/logs/proxy-host-1_access.log default_plus_cf;
+proxy_set_header CF-Connecting-IP $tunnel_cf_connecting_ip;
 ```
 
 Location `/clipse-api/` → `http://ct-clipse-api:8080/`
 
 ```nginx
 access_log /data/logs/proxy-host-1_access.log default_plus_cf;
+proxy_set_header CF-Connecting-IP $tunnel_cf_connecting_ip;
 ```
 
