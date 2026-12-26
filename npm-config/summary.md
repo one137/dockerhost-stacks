@@ -1,6 +1,6 @@
 # NPM configuration
 
-Exported from NPM on 2026-12-21 by `export_npm_config.sh`. Secrets are redacted; see the script header.
+Exported from NPM on 2026-12-26 by `export_npm_config.sh`. Secrets are redacted; see the script header.
 
 ## Proxy hosts
 
@@ -70,6 +70,8 @@ They can also rely on `data/nginx/custom/http_top.conf`, which NPM includes at t
 ### one137.dev
 
 ```nginx
+disable_symlinks on from=$document_root;
+
 location / { 
   root /data/nginx/custom/one137-web;
   try_files $uri $uri.html $uri/ =404;
@@ -100,6 +102,7 @@ Location `/comments-api` → `http://ct-comments-api:3000`
 
 ```nginx
 access_log /data/logs/proxy-host-1_access.log default_plus_cf;
+client_max_body_size 64k;
 proxy_set_header CF-Connecting-IP $tunnel_cf_connecting_ip;
 ```
 
@@ -107,6 +110,7 @@ Location `/clipse-api/` → `http://ct-clipse-api:8080/`
 
 ```nginx
 access_log /data/logs/proxy-host-1_access.log default_plus_cf;
+client_max_body_size 64k;
 proxy_set_header CF-Connecting-IP $tunnel_cf_connecting_ip;
 ```
 

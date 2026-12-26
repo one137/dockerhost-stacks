@@ -16,4 +16,4 @@ services:
       - net.ipv4.conf.all.src_valid_mark=1
     # labels:
     #   - diun.enable=true
-    restart: unless-stopped
+    restart: no # unless-stopped
