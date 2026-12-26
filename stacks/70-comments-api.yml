@@ -17,6 +17,9 @@ services:
     security_opt:
       - no-new-privileges=true
     restart: unless-stopped
+    # Our own image: no need to wait out Watchtower's delay on new images
+    labels:
+      - com.centurylinklabs.watchtower.cooldown-delay=0
     networks:
       - 50-mongodb_internal
       - 50-ollama_default
